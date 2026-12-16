@@ -16,7 +16,15 @@
 
 额度耗尽、欠费、鉴权失败、模型不存在这类失败，重试再多次也不会成功——插件识别到（失败码 + 消息里的 quota/额度/余额/insufficient 等措辞）后**直接放行**，整轮立刻结束交给你。你可以换模型、改配置，然后手动重试。**不会自动加轮。**
 
-## 配置（cordis.patch.yml）
+## 配置
+
+**推荐入口：设置页。** 设置 → 「自动续跑」分区，改完**热生效**（host 半边注册了同源路由 `/auto-resume/config`，无需重启 dsh）。可改：同轮重试次数、自动续跑开关与上限、退避参数、临时/永久失败的关键词表。
+
+**备选入口：YAML**（初始值，重启后恢复）。配置文件：
+
+```
+cordis.patch.yml
+```
 
 | 键 | 默认 | 说明 |
 |---|---|---|
@@ -25,8 +33,8 @@
 | `autoContinue` | false | 层2开关：重试耗尽后是否自动发续跑指令 |
 | `maxAutoContinues` | 3 | 自动续跑次数上限（防死循环） |
 | `continueDelayMs` | 15000 | 续跑指令延迟（等失败轮落定） |
-| `transientCodes` | 见下 | 视为临时的失败码（小写子串匹配） |
-| `permanentCodes` / `permanentHints` | 见下 | 视为永久的失败码与消息措辞 |
+| `transientCodes` | 见源码 | 视为临时的失败码（小写子串匹配） |
+| `permanentCodes` / `permanentHints` | 见源码 | 视为永久的失败码与消息措辞 |
 | `matchMessage` | true | 是否同时扫失败消息文本 |
 | `language` | zh | 续跑指令语言 |
 
