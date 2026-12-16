@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## v0.2.2 — 2026-12-16
+
+- Release 资产上传：`dsh-auto-resume.tgz`（不带版本名，直链安装用）与 `dsh-auto-resume_v0.2.1.zip`（带版本名）
+- profile 依赖规范改为 `https://github.com/389377616/dsh-auto-resume/releases/latest/download/dsh-auto-resume.tgz`
+
 ## v0.2.0 — 2026-12-16
 
 - 新增设置页配置分区（client 半边）：设置 → 「自动续跑」，改完热生效无需重启
