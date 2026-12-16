@@ -1,0 +1,37 @@
+- insert:
+    - id: auto-resume
+      name: 'dsh-auto-resume'
+      config:
+        # Same-turn/same-step retries offered back to the agent loop after
+        # llm-retry declines (its policy exhausted or absent). Each retry
+        # re-sends the identical request inside the same turn and step, so
+        # the turn counter never moves.
+        maxSameStepRetries: 8
+        baseDelayMs: 2000
+        maxDelayMs: 60000
+        # Layer 2 (opt-in, default OFF): when same-step retries are exhausted
+        # and the turn dies, follow up with a continuation prompt
+        # automatically. Off by default: quota-style failures should stop and
+        # let the user intervene manually (e.g. switch models).
+        autoContinue: false
+        maxAutoContinues: 3
+        continueDelayMs: 15000
+        # Failure codes treated as transient. Anything matching is retried;
+        # permanent errors (auth, bad request) pass through untouched.
+        transientCodes:
+          - NETWORK_ERROR
+          - HTTP_429
+          - HTTP_500
+          - HTTP_502
+          - HTTP_503
+          - HTTP_504
+          - TIMEOUT
+          - ECONNRESET
+          - ECONNREFUSED
+          - ETIMEDOUT
+          - EAI_AGAIN
+          - OVERLOADED
+        # Also match transient wording in the failure message (fetch failed,
+        # socket hang up, overloaded, ...).
+        matchMessage: true
+        language: zh
